@@ -2,16 +2,15 @@
 ###############################################################################
 # issues-service — MULTI-STAGE DOCKERFILE (vendor)
 ###############################################################################
-# vendor/ lo genera el stage `test` de la pipeline (`go mod vendor`, que es
-# donde hay credenciales para módulos privados) y viaja como artifact al stage
-# de release. Este build NO toca la red para resolver dependencias.
+# vendor/ lo genera la pipeline antes del build (`go mod vendor`, que es
+# donde hay credenciales para módulos privados). Este build NO toca la red para resolver dependencias.
 #
 # Para un build local: `go mod vendor && docker build .` (y borrar vendor/ después).
 
 # ──────────────────────────────────────────────
 # STAGE 1: BUILD
 # ──────────────────────────────────────────────
-FROM golang:1.26.11 AS builder
+FROM golang:1.26.12 AS builder
 
 # CGO_ENABLED=0: pgx/v5 es pure-Go, no hace falta cgo.
 # GOWORK=off: `-mod=vendor` es incompatible con go.work. El .dockerignore ya lo
