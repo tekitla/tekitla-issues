@@ -1,5 +1,5 @@
 # Respuestas de Copier: NO editar a mano. Las usa `copier update`.
-_commit: v0.3.0
+_commit: v0.5.0
 _src_path: gh:dev-plantillas/template-go-grpc-service
 ci_provider: github
 db_schema: issues
@@ -13,3 +13,4 @@ protos_module: github.com/tekitla/tekitla-protos
 protos_version: v0.1.1
 service_description: Proyectos e issues de Tekitla (issue 002).
 service_name: issues
+tracker_mcp: false
